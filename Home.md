@@ -2,14 +2,18 @@ MicMac v2, (a.k.a **MMVII**, or **2007**), is a free open-source (Cecill-B licen
 
 It is currently under heavy development.
 
-MMVII source folder: [MMVII](../blob/master/)
-
 Get the latest documentation and program in a compiled version: [https://github.com/micmac-V2/MMVII/releases](https://github.com/micmac-V2/MMVII/releases)
 
 -------------------------------------
 
+Tutorials:
+
+ - [Mixing photogrammetry, geodesic survey and terrestrial laser scanning](photo-survey-tls)
+
+-------------------------------------
+
 Other documents:
- 
+
  - [Some small datasets](small-datasets)
  - [MMVII programming session on March 2024: Satellite Bundle Adjustment](MMVII-prog-session-2024-03-Satellite-Bundle-Adjustment)
 
