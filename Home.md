@@ -8,7 +8,7 @@ Get the latest documentation and program in a compiled version: [https://github.
 
 Tutorials:
 
- - [Mixing photogrammetry, geodesic survey and terrestrial laser scanning](photo-survey-tls)
+ - [Mixing photogrammetry, geodetic survey and terrestrial laser scanning](photo-survey-tls)
 
 -------------------------------------
 
