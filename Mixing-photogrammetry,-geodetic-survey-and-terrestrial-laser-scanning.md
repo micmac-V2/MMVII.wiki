@@ -9,7 +9,7 @@ MMVII global adjustment can mix many sorts of constraints:
  * terrestrical laser scanning
  * rigid camera blocks, wires on photos etc., not covered here
 
-We will illustriate the TLS-photo-survey mixing on a small section of a stairwell.
+We will illustriate the TLS-photo-survey mixing on a small section of a staircase.
 
 ### Dataset
 
@@ -24,13 +24,13 @@ The files to download are:
  * `IGNIndoor\_Nbb14\_Freq2\_Hamm3\_Run4\_4\_SpecEncoding\_FullSpecif.xml` (the coded targets description)
  * `LE03.e57`, `LE04.e57` (the two scans used here)
 
-We add some photogrammetric data, that can be downloaded HERE:
+We add some photogrammetric data, that can be downloaded in [MMVII-UseCaseDataSet/Staircase](https://github.com/micmac-V2/MMVII-UseCaseDataSet/tree/main/Staircase):
 
- * `Tapioca/*.csv` (tie points in MMVII format, created by MMv1)
+ * `TPv1/*` (tie points in MMVII format, created by MMv1)
  * `FG0A0405.JPG` - `FG0A0408.JPG` (4 fish-eye photos)
 
 
-All those files have to be copied in our working directory (and the zip decompressed in `stairs_img/`).
+All those files and directories have to be copied in our working directory.
 
 ## Importing
 
