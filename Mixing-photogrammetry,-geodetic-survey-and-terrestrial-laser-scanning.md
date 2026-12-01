@@ -34,13 +34,39 @@ All those files and directories have to be copied in our working directory.
 
 ## Importing
 
-### Survey
+### Initial Coordinates
 
-
+First, clean MMVII working directory `MMVII-PhgrProj/`:
 
 ```
 rm -rf MMVII-PhgrProj/
-MMVII ImportGCP data/coord.cor ANXYZSxSySz Init AddInfoFree="0" Comment='*' ChSys=["IGNF:RGF93CC48","RTL*1669720*7293662*0*IGNF:RGF93CC48"]
-MMVII ImportOBS data/20260703_dh.obs esc
+```
+
+Import starting points coordinates for survey. `coord.cor` contains the coordinates of the minimal constraints in `IGNF:RGF93CC48` projection:
+```
+MMVII ImportGCP coord.cor ANXYZSxSySz Init AddInfoFree=0 Comment='*' ChSys=['IGN:RGF93CC48','RTL*1669720*7293662*0*IGNF:RGF93CC48']
+```
+
+The .cor file format is `ANXYZSxSySz`, meaning that the fields correspond to Additional info, Name, X, Y, Z, Sigma X, Sigma Y and Sigma Z.
+The additional info is a code: 1 is for constrained points, 0 for free points. Thus the `AddInfoFree=0` option.
+The .cor format allows comments starting with `*`, Thus the `Comment='*'` option.
+
+The coordinates will be directly converted into a local tangent frame with its origin in `(1669720,7293662,0)` in `IGNF:RGF93CC48`.
+These local coordinates will be recorded as `Init` coordinates.
+
+### Survey
+We import the geodetic survey measurements obs file `20260703_dh.obs`, as `survey`:
+```
+MMVII ImportOBS 20260703_dh.obs survey
+```
+
+
+## Initialization
+
+### GCPs from Survey
+
+```
 MMVII OriBundleAdj NONE NONE NONE TopoDirIn=esc GCP3D=[[Init,1,Topo,1]] Cond=1 UC_UK=[]
 ```
+
+
