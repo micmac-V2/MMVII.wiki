@@ -117,6 +117,7 @@ MMVII VisuPose3D "FG0A0(2.|3.|4[0-4]).*.JPG" Init InMulTieP=TPv1 CamScale=0.03
 ```
 
 
+
 ### TLS
 
 First, we import the e57 files: `LE03.e57` as station `LE03` scan `a`, `LE04.e57` as station `LE04` scan `a`:
@@ -160,3 +161,19 @@ MMVII VisuPose3D '.*.tsl.gif'  AdjScans TLScloudDezoom=6 CamScale=0.03
 We subsample the scans by `2^6` to have a lighter output file.
 
 
+
+
+## Global adjustment
+
+With the GCP coordinates initialized and the cameras and scans poses initialized in `Init`, we can make a global adjustment with all these constraints.
+
+```
+MMVII OriBundleAdj '.*(.JPG|.gif)' Init AdjMix TopoDirIn=Survey AddTieP=[TPv1,1,1,100] LidarLidar=['.*',1,0.10,0.002,10,[Lin,[3]],[Lin,[2]]]  GCP2D=[Std,1] GCP3D=[SurveyGCPs,1] TLSPhotoTieP=[1,0.002,0.002,[Lin,[3]]] 
+```
+
+The new parameter `TLSPhotoTieP` is used to adjust the tie points from photos on the scans. Its parameters are: `1` is the weight factor, `0.002, 0.002` the initial and final threshold on distance residual, `[Lin,[3]]` is the weighter function on distance residual.
+
+We can compare the poses between orientations:
+```
+MMVII ReportPoseCmp ".*(.JPG|.gif)" Init AdjMix Verbose=1
+```
