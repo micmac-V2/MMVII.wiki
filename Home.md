@@ -7,8 +7,7 @@ Get the latest documentation and program in a compiled version: [https://github.
 -------------------------------------
 
 Tutorials:
-
- - [Mixing photogrammetry, geodetic survey and terrestrial laser scanning](photo-survey-tls)
+ - [Mixing photogrammetry, geodetic survey and terrestrial laser scanning](Mixing-photogrammetry,-geodetic-survey-and-terrestrial-laser-scanning)
 
 -------------------------------------
 
@@ -16,5 +15,4 @@ Other documents:
 
  - [Some small datasets](small-datasets)
  - [MMVII programming session on March 2024: Satellite Bundle Adjustment](MMVII-prog-session-2024-03-Satellite-Bundle-Adjustment)
-
  - [MMVII user/programming session on September 2024: Topometric survey](https://github.com/user-attachments/files/17221558/mmvii_topo_20240930.pdf)
