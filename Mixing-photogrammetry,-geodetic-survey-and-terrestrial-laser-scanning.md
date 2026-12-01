@@ -181,10 +181,28 @@ MMVII ReportPoseCmp ".*(.JPG|.gif)" Init AdjMix Verbose=1
 An other way to adjust lidar and photo is via photometry: scan patches projected on pictures should correspond to matching sub-images.
 We try to hold everythong just with those constraints. Pictures should stitch scans together. We just fix one scan, to avoid using GCPs.
 ```
-MMVII OriBundleAdj '.*(.JPG|.gif)' Init AdjPhotometry LidarPhoto=[Correl,'.*',1] PatFzOrient='LE03.*' PatFzCenters='LE03.*' PPFzCal='.*' Cond=1 
+MMVII OriBundleAdj '.*(.JPG|.gif)' Init AdjPhotometry LidarPhoto=[Correl,'.*',1] PatFzOrient='LE03.*' PatFzCenters='LE03.*' PPFzCal='.*' Cond=1 UC_UK=[]
 ```
 With `LidarPhoto`, the camera calibration can not be used. Adding tie points would make calibration estimation possible.
 The `LidarPhoto` parameters are: `Correl` is the matching method, here, normalized correlation. `'.*'` is the pattern to choose scans, and `1` the sigma factor.
 
+To check that the constraints are sufficient, we compute the system conditioning number (that should not be too heigh, > 10^10 is very suspicious). We also compute the unknowns uncertainty with `UC_UK`. The results can be found in `MMVII-PhgrProj/Reports/OriBundleAdj/Init_AdjPhotometry/BundleUK.cs`.
+
+We can compare with a compensation with the same minimal constraints based on tie points:
+```
+MMVII OriBundleAdj '.*(.JPG|.gif)' Init AdjTieP AddTieP=[TPv1,1,1,100] LidarLidar=['.*',1,0.10,0.002,10,[Lin,[3]],[Lin,[2]]] TLSPhotoTieP=[1,0.002,0.002,[Lin,[3]]] PatFzOrient='LE03.*' PatFzCenters='LE03.*' PPFzCal='.*' Cond=1 UC_UK=[]
+```
+Here we could have optimized the calibration, but we try to have the same condition as for photometric constraints.
+ 
+We can compare the two results:
+```
+MMVII ReportPoseCmp '.*(.JPG|.gif)' AdjPhotometry AdjTieP Verbose=1
+```
+And more importantly, the GCP residuals, as they were not used:
+```
+MMVII ReportGCP "FG0A0(2.|3.|4[0-4]).*.JPG" SurveyGCPs Std AdjPhotometry
+MMVII ReportGCP "FG0A0(2.|3.|4[0-4]).*.JPG" SurveyGCPs Std AdjTieP
+```
+And compare the results in `MMVII-PhgrProj/Reports/ReportGCP/AdjPhotometry_Mes-SurveyGCPs-Std/` and in `MMVII-PhgrProj/Reports/ReportGCP/AdjTieP_Mes-SurveyGCPs-Std`.
 
 
