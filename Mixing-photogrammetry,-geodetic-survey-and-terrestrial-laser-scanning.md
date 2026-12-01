@@ -2,14 +2,14 @@
 
 ### Constraints
 
-MMVII global adjustment can mix many sorts of constraints:
+MMVII global adjustment can combine many sorts of constraints:
 
- * classical photogrammetry with tie points abd GCPs
+ * classical photogrammetry with tie points and GCPs
  * geodetic survey to determine GCPs
  * terrestrical laser scanning
  * rigid camera blocks, wires on photos etc., not covered here
 
-We will illustriate the TLS-photo-survey mixing on a small section of a staircase.
+We will illustriate the TLS-photo-survey combininging on a small section of a staircase.
 
 ### Dataset
 
@@ -21,7 +21,7 @@ The files to download are:
 
  * `20260703_dh.obs` (the geodetic survey file in Comp3D format)
  * `coord.cor` (the initial coordinates for survey points)
- * `IGNIndoor\_Nbb14\_Freq2\_Hamm3\_Run4\_4\_SpecEncoding\_FullSpecif.xml` (the coded targets description)
+ * `IGNIndoor_Nbb14_Freq2_Hamm3_Run4_4_SpecEncoding_FullSpecif.xml` (the coded targets description)
  * `LE03.e57`, `LE04.e57` (the two scans used here)
 
 We add some photogrammetric data, that can be downloaded in [MMVII-UseCaseDataSet/Staircase](https://github.com/micmac-V2/MMVII-UseCaseDataSet/tree/main/Staircase):
