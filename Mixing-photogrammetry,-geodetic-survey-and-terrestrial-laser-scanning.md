@@ -32,7 +32,7 @@ We add some photogrammetric data, that can be downloaded in [MMVII-UseCaseDataSe
 
 All those files and directories have to be copied in our working directory.
 
-## Importing
+## Initialization
 
 ### Initial Coordinates
 
@@ -55,18 +55,19 @@ The coordinates will be directly converted into a local tangent frame with its o
 These local coordinates will be recorded as `Init` coordinates.
 
 ### Survey
-We import the geodetic survey measurements obs file `20260703_dh.obs`, as `survey`:
+We import the geodetic survey measurements obs file `20260703_dh.obs`, as `Survey`:
 ```
-MMVII ImportOBS 20260703_dh.obs survey
+MMVII ImportOBS 20260703_dh.obs Survey
 ```
 
-
-## Initialization
-
-### GCPs from Survey
-
+We compute GCP coordinates from survey for future poses initializations:
 ```
-MMVII OriBundleAdj NONE NONE NONE TopoDirIn=esc GCP3D=[[Init,1,Topo,1]] Cond=1 UC_UK=[]
+MMVII OriBundleAdj NONE NONE NONE TopoDirIn=Survey GCP3D=[[Init,1,SurveyGCPs]]
 ```
+`OriBundleAdj` is the generic global adjustment function. Here we use no pictures and no input nor output orientations, thus the `NONE NONE NONE` parameters. We give our survey measurements and the initial GCP 3D coordinates, `Init`, with a `1` factor on its weights and we save the output coordinates (with the new points from survey) in `SurveyGCPs`.
+
+### TLS
+
+
 
 
