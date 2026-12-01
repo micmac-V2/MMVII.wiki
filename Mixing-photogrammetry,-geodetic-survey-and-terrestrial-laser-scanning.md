@@ -200,8 +200,8 @@ MMVII ReportPoseCmp '.*(.JPG|.gif)' AdjPhotometry AdjTieP Verbose=1
 ```
 And more importantly, the GCP residuals, as they were not used:
 ```
-MMVII ReportGCP "FG0A0(2.|3.|4[0-4]).*.JPG" SurveyGCPs Std AdjPhotometry
-MMVII ReportGCP "FG0A0(2.|3.|4[0-4]).*.JPG" SurveyGCPs Std AdjTieP
+MMVII ReportGCP '.*(.JPG|.gif)' SurveyGCPs Std AdjPhotometry
+MMVII ReportGCP '.*(.JPG|.gif)' SurveyGCPs Std AdjTieP
 ```
 And compare the results in `MMVII-PhgrProj/Reports/ReportGCP/AdjPhotometry_Mes-SurveyGCPs-Std/` and in `MMVII-PhgrProj/Reports/ReportGCP/AdjTieP_Mes-SurveyGCPs-Std`.
 
