@@ -44,7 +44,7 @@ rm -rf MMVII-PhgrProj/
 
 Import starting points coordinates for survey. `coord.cor` contains the coordinates of the minimal constraints in `IGNF:RGF93CC48` projection:
 ```
-MMVII ImportGCP coord.cor ANXYZSxSySz Init AddInfoFree=0 Comment='*' ChSys=['IGN:RGF93CC48','RTL*1669720*7293662*0*IGNF:RGF93CC48']
+MMVII ImportGCP coord.cor ANXYZSxSySz Init AddInfoFree=0 Comment='*' ChSys=['IGNF:RGF93CC48','RTL*1669720*7293662*0*IGNF:RGF93CC48']
 ```
 
 The .cor file format is `ANXYZSxSySz`, meaning that the fields correspond to Additional info, Name, X, Y, Z, Sigma X, Sigma Y and Sigma Z.
@@ -68,6 +68,44 @@ MMVII OriBundleAdj NONE NONE NONE TopoDirIn=Survey GCP3D=[[Init,1,SurveyGCPs]]
 
 ### TLS
 
+First, we import the e57 files: `LE03.e57` as station `LE03` scan `a`, `LE04.e57` as station `LE04` scan `a`:
+```
+MMVII ImportTLS LE03.e57 LE03 a
+MMVII ImportTLS LE04.e57 LE04 a
+```
+This step creates the scans rasters, that can be found in `MMVII-PhgrProj/StaticLidarRasters`, and Id image files, `LE03-a.tsl.gif` and `LE04-a.tsl.gif` for future reference to these scans.
 
+
+Then detect the targets on the scans:
+```
+MMVII CodedTargetCheckBoardExtract "LE..-a.tsl.gif" IGNIndoor_Nbb14_Freq2_Hamm3_Run4_4_SpecEncoding_FullSpecif.xml StrV='J' ModeDist=PlaneEstim
+```
+We refer to the scans with the regular expression `LE..-a.tsl.gif`. We give the coded targets encoding specification xml file.
+We ask for debugging images in `MMVII-PhgrProj/VISU/CodedTargetCheckBoardExtract/Glob-*.tsl.jpg` with `StrV='J'`.
+With TLS scans we can measure the target distance. Here we choose to measure the target distance via plane estimation.
+As we give no 2D measurment name, they will be saved in `Std`.
+
+With the targets detected, we can initialize the scans orientations in `Init` directory using the GCP 3D coordinates from survey:
+
+```
+MMVII InitTLS LE03-a.tsl.gif Init GCP3D=SurveyGCPs GCP2D=Std
+MMVII InitTLS LE04-a.tsl.gif Init GCP3D=SurveyGCPs GCP2D=Std
+```
+
+The poses are saved in `MMVII-PhgrProj/Ori/Init/`.
+
+We can make a scan-to-scan fine registration with OriBundleAdj:
+```
+MMVII OriBundleAdj '.*.tsl.gif' Init AdjScans LidarLidar=['.*',1,0.10,0.002,10,[Lin,[3]],[Lin,[2]]] PatFzOrient='LE03.*' PatFzCenters='LE03.*'
+```
+Here the pictures used are the scans as gif files, the initial poses are in Init and the adjusted poses are in AdjScans.
+The constraints are TLS coregistration (`LidarLidar`), with the parameters: `'.*'` to use all the scans, `1` is the weight factor, `0.10, 0.002` the initial and final thresholds on distance residuals in meters, `10` the normal direction tolerance in degree, `[Lin,[3]]` the weighter function for distance residual, `[Lin,[2]]` the weighter function for normal directon residual.
+One scan has to be fixed in pose (translation and rotation) for the computation to be doable, we chose `LE03`.
+
+The scans in their final pose can be exported as a ply point cloud:
+```
+MMVII VisuPose3D '.*.tsl.gif'  AdjScans TLScloudDezoom=6 CamScale=0.01
+```
+We subsample the scans by `2^6` to have a lighter output file.
 
 
