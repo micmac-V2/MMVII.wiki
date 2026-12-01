@@ -66,6 +66,35 @@ MMVII OriBundleAdj NONE NONE NONE TopoDirIn=Survey GCP3D=[[Init,1,SurveyGCPs]]
 ```
 `OriBundleAdj` is the generic global adjustment function. Here we use no pictures and no input nor output orientations, thus the `NONE NONE NONE` parameters. We give our survey measurements and the initial GCP 3D coordinates, `Init`, with a `1` factor on its weights and we save the output coordinates (with the new points from survey) in `SurveyGCPs`.
 
+
+### Photo
+First, copy the multi-tie points data:
+```
+cp -Rf TPv1/* MMVII-PhgrProj/MulTieP/TPv1/
+```
+
+We create a default calibration named `Calib` with an equidistant fisheye projection for the photos:
+```
+MMVII OriCreateCalib 'FG0A040[5678].JPG' Calib Proj=FE_EquiDist
+```
+
+We compute relative poses `Rel` from tie points:
+```
+MMVII OriPoseEstimRelGlob 'FG0A040[5678].*.JPG' Rel Calib  InMulTieP=TPv1
+```
+
+We make an initial poses set named `Rel` from relative poses:
+```
+MMVII OriPoseEstimGlobHierarchical "FG0A040[5678].*.JPG" Rel Calib Rel
+```
+We make an adjustment to improve calibration and create `Init` poses.
+```
+MMVII OriBundleAdj "FG0A040[5678].*.JPG" Rel Init AddTieP=[TPv1,1,1,100]
+```
+The tie points parameters are: `TPv1` the multi-tie points directory, `1` the weight factor, `1` the attenuation factor, `100` the threshold in pixels to remove tie points.
+
+Here the gauge is not fixed, but OriBundleAdj detects it and add constraints to fix image 405 pose and 405-408 x distance.
+
 ### TLS
 
 First, we import the e57 files: `LE03.e57` as station `LE03` scan `a`, `LE04.e57` as station `LE04` scan `a`:
@@ -92,7 +121,7 @@ MMVII InitTLS LE03-a.tsl.gif Init GCP3D=SurveyGCPs GCP2D=Std
 MMVII InitTLS LE04-a.tsl.gif Init GCP3D=SurveyGCPs GCP2D=Std
 ```
 
-The poses are saved in `MMVII-PhgrProj/Ori/Init/`.
+The poses are saved in `MMVII-PhgrProj/Ori/Init/`, and debug images showing selected computation patches can be found in `MMVII-PhgrProj/VISU/InitTLS/`.
 
 We can make a scan-to-scan fine registration with OriBundleAdj:
 ```
