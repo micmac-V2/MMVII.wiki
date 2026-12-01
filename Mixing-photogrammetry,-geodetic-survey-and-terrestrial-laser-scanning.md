@@ -120,7 +120,7 @@ MMVII VisuPose3D "FG0A0(2.|3.|4[0-4]).*.JPG" Init InMulTieP=TPv1 CamScale=0.03
 
 ### TLS
 
-First, we import the e57 files: `LE03.e57` as station `LE03` scan `a`, `LE04.e57` as station `LE04` scan `a`:
+First, we import the e57 files: `LE03.e57` as scan `a` of station `LE03`, `LE04.e57` as scan `a` of station `LE04`:
 ```
 MMVII ImportTLS LE03.e57 LE03 a
 MMVII ImportTLS LE04.e57 LE04 a
