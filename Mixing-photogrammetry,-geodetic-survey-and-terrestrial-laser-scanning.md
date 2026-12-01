@@ -87,13 +87,35 @@ We make an initial poses set named `Rel` from relative poses:
 ```
 MMVII OriPoseEstimGlobHierarchical "FG0A040[5678].*.JPG" Rel Calib Rel
 ```
-We make an adjustment to improve calibration and create `Init` poses.
+We make an adjustment to improve calibration and create `RelAdj` poses.
 ```
-MMVII OriBundleAdj "FG0A040[5678].*.JPG" Rel Init AddTieP=[TPv1,1,1,100]
+MMVII OriBundleAdj "FG0A040[5678].*.JPG" Rel RelAdj AddTieP=[TPv1,1,1,100]
 ```
-The tie points parameters are: `TPv1` the multi-tie points directory, `1` the weight factor, `1` the attenuation factor, `100` the threshold in pixels to remove tie points.
+The tie points parameters are: `TPv1` the multi-tie points directory, `1` the weight factor, `1` the attenuation factor, `100` the threshold in pixels to remove wrong tie points.
 
 Here the gauge is not fixed, but OriBundleAdj detects it and add constraints to fix image 405 pose and 405-408 x distance.
+
+To orientate the relative poses on survey, we need to extract targets:
+```
+MMVII CodedTargetCheckBoardExtract ".*.JPG" IGNIndoor_Nbb14_Freq2_Hamm3_Run4_4_SpecEncoding_FullSpecif.xml StrV=J
+```
+
+We can then make a 7-parameter rigid transformation on the GCPs from survey, to make `Init` poses:
+```
+MMVII GCPAbsOri "FG0A040[5678].*.JPG" RelAdj Std SurveyGCPs Init
+```
+
+Compute report on GCP projection:
+```
+MMVII ReportGCP "FG0A0(2.|3.|4[0-4]).*.JPG" SurveyGCPs Std Init
+```
+The results are in files such as `MMVII-PhgrProj/Reports/ReportGCP/Init_Mes-SurveyGCPs-Std/Detail.csv`.
+
+And we can create a ply file with camera poses and tie points:
+```
+MMVII VisuPose3D "FG0A0(2.|3.|4[0-4]).*.JPG" Init InMulTieP=TPv1 CamScale=0.03
+```
+
 
 ### TLS
 
@@ -133,7 +155,7 @@ One scan has to be fixed in pose (translation and rotation) for the computation 
 
 The scans in their final pose can be exported as a ply point cloud:
 ```
-MMVII VisuPose3D '.*.tsl.gif'  AdjScans TLScloudDezoom=6 CamScale=0.01
+MMVII VisuPose3D '.*.tsl.gif'  AdjScans TLScloudDezoom=6 CamScale=0.03
 ```
 We subsample the scans by `2^6` to have a lighter output file.
 
