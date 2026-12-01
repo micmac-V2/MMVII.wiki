@@ -177,3 +177,14 @@ We can compare the poses between orientations:
 ```
 MMVII ReportPoseCmp ".*(.JPG|.gif)" Init AdjMix Verbose=1
 ```
+
+An other way to adjust lidar and photo is via photometry: scan patches projected on pictures should correspond to matching sub-images.
+We try to hold everythong just with those constraints. Pictures should stitch scans together. We just fix one scan, to avoid using GCPs.
+```
+MMVII OriBundleAdj '.*(.JPG|.gif)' Init AdjPhotometry LidarPhoto=[Correl,'.*',1] PatFzOrient='LE03.*' PatFzCenters='LE03.*' PPFzCal='.*' Cond=1 
+```
+With `LidarPhoto`, the camera calibration can not be used. Adding tie points would make calibration estimation possible.
+The `LidarPhoto` parameters are: `Correl` is the matching method, here, normalized correlation. `'.*'` is the pattern to choose scans, and `1` the sigma factor.
+
+
+
