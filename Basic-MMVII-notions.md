@@ -51,7 +51,7 @@ When an command asks for an input orientation, we can give `Init`. The command l
 ## Regular expressions
 
 Most MMVII commands work on a set of images.
-In this case the first command mandatory argument is a string corresponding to the regular expression to select the images files you want to work on. Use quotes `'...'` around your regular expressions on command lines.
+In this case the first command mandatory argument is a string corresponding to the regular expression (regex) to select the images files you want to work on. Use quotes `'...'` around your regular expressions on command lines.
 
 Check the basics of regular expressions here: [https://en.wikipedia.org/wiki/Regular_expression#Basic_concepts](https://en.wikipedia.org/wiki/Regular_expression#Basic_concepts)
 
@@ -63,7 +63,14 @@ For example, if we have images files `IM_001.JPG` to `IM_100.JPG` in our working
  - `'IM_00[1-5]\.JPG'` to match the images 001, 002 ... 005
  - `'IM_0[147]2\.JPG'` to match the images 012, 042, 072
  - `'IM_(095|100)\.JPG'` to match the images 095 and 100
+ - `'.*JPG'` will match all the files that finish with `JPG`, it may be sufficient
+ - `'.*'` will match all the files in the directory, not only the image files, it will not work 
 
+## Examples
+To create a ply file to show the cameras reparation in 3D, we can use `VisuPose3D`.
+It asks for a regex to select the images files and an orientation directory.
+For the images `'IM_.*\.JPG'` and the orientation `Adjusted`, the command line is:
 
-
-
+```
+MMVII VisuPose3D 'IM_.*\.JPG' Adjusted
+```
