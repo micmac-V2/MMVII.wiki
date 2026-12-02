@@ -13,4 +13,23 @@ It will install **git bash** that is recommended for MMVII.
 
 ## Enable Command Line Completion
 Enabling command line completion is *VERY* useful for MMVII. You can learn how to do it for your system here:
-[[Enable command line completion](https://github.com/micmac-V2/MMVII#mmvii-command-completion)](https://github.com/micmac-V2/MMVII#mmvii-command-completion)
+[https://github.com/micmac-V2/MMVII#mmvii-command-completion](https://github.com/micmac-V2/MMVII#mmvii-command-completion)
+
+
+## Basic command line usage
+
+All the commands start with the **MMVII** executable name. It has to be in your system PATH, as described in:
+[https://github.com/micmac-V2/MMVII#micmac-v2-mmvii](https://github.com/micmac-V2/MMVII#micmac-v2-mmvii)
+
+To see all the possible commands in MMVII, just call it without any argument:
+```
+MMVII
+```
+You will see all the possible commands, with a short description. With Bash you also have colors in the output!
+<img width="1049" height="239" alt="image" src="https://github.com/user-attachments/assets/88aa773f-a14f-426f-9f0b-2eb00c8ea882" />
+
+
+
+
+
+
