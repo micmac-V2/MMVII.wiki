@@ -13,6 +13,7 @@ Get the latest documentation and program in a compiled version: [https://github.
  - [Windows users: get MMVII](https://github.com/micmac-V2/MMVII#installation-from-binary-windows-only)
  - [Getting started with MMVII command line](Getting-started-with-MMVII-command-line)
  - [Basic MMVII notions](Basic-MMVII-notions)
+ - [Get latest full documentation as pdf](https://github.com/micmac-V2/MMVII/releases/download/MMVII_Documentation/Doc2007_a4.pdf)
 
 -------------------------------------
 
