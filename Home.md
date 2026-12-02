@@ -10,6 +10,7 @@ Tutorials:
 
  - [Windows users: get MMVII](https://github.com/micmac-V2/MMVII#installation-from-binary-windows-only)
  - [Getting started with MMVII command line](Getting-started-with-MMVII-command-line)
+ - [Basic MMVII notions](Basic-MMVII-notions)
  - [Mixing photogrammetry, geodetic survey and terrestrial laser scanning](Mixing-photogrammetry,-geodetic-survey-and-terrestrial-laser-scanning)
 
 -------------------------------------
