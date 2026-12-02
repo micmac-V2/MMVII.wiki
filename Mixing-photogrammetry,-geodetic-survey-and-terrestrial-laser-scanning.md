@@ -21,11 +21,11 @@ The files to download are `LE03.e57` and `LE04.e57`.
 
 We add some photogrammetric data, that can be downloaded in [MMVII-UseCaseDataSet/Staircase](https://github.com/micmac-V2/MMVII-UseCaseDataSet/tree/main/Staircase):
 
- * `TPv1/*` (tie points in MMVII format, created by MMv1)
+ * `input_data/TPv1.zip` (tie points in MMVII format, created by MMv1)
  * `FG0A0405.JPG` - `FG0A0408.JPG` (4 fish-eye photos)
- * `20260703_dh.obs` (the geodetic survey file in Comp3D format)
- * `coord.cor` (the initial coordinates for survey points)
- * `IGNIndoor_Nbb14_Freq2_Hamm3_Run4_4_SpecEncoding_FullSpecif.xml` (the coded targets description)
+ * `input_data/20260703_dh.obs` (the geodetic survey file in Comp3D format)
+ * `input_data/coord.cor` (the initial coordinates for survey points)
+ * `input_data/IGNIndoor_Nbb14_Freq2_Hamm3_Run4_4_SpecEncoding_FullSpecif.xml` (the coded targets description)
 
 
 All those files and directories have to be copied in our working directory.
@@ -42,7 +42,7 @@ rm -rf MMVII-PhgrProj/
 
 Import starting points coordinates for survey. `coord.cor` contains the coordinates of the minimal constraints in `IGNF:RGF93CC48` projection:
 ```
-MMVII ImportGCP coord.cor ANXYZSxSySz Init AddInfoFree=0 Comment='*' ChSys=['IGNF:RGF93CC48','RTL*1669720*7293662*0*IGNF:RGF93CC48']
+MMVII ImportGCP input_data/coord.cor ANXYZSxSySz Init AddInfoFree=0 Comment='*' ChSys=['IGNF:RGF93CC48','RTL*1669720*7293662*0*IGNF:RGF93CC48']
 ```
 
 The .cor file format is `ANXYZSxSySz`, meaning that the fields correspond to Additional info, Name, X, Y, Z, Sigma X, Sigma Y and Sigma Z.
@@ -55,7 +55,7 @@ These local coordinates will be recorded as `Init` coordinates.
 ### Survey
 We import the geodetic survey measurements obs file `20260703_dh.obs`, as `Survey`:
 ```
-MMVII ImportOBS 20260703_dh.obs Survey
+MMVII ImportOBS input_data/20260703_dh.obs Survey
 ```
 
 We compute GCP coordinates from survey for future poses initializations:
@@ -68,7 +68,8 @@ MMVII OriBundleAdj NONE NONE NONE TopoDirIn=Survey GCP3D=[[Init,1,SurveyGCPs]]
 ### Photo
 First, copy the multi-tie points data:
 ```
-cp -Rf TPv1/* MMVII-PhgrProj/MulTieP/TPv1/
+mkdir -p MMVII-PhgrProj/MulTieP/TPv1/
+unzip input_data/TPv1.zip -d MMVII-PhgrProj/MulTieP/TPv1/
 ```
 
 We create a default calibration named `Calib` with an equidistant fisheye projection for the photos:
@@ -95,7 +96,7 @@ Here the gauge is not fixed, but OriBundleAdj detects it and add constraints to 
 
 To orientate the relative poses on survey, we need to extract targets:
 ```
-MMVII CodedTargetCheckBoardExtract ".*.JPG" IGNIndoor_Nbb14_Freq2_Hamm3_Run4_4_SpecEncoding_FullSpecif.xml StrV=J
+MMVII CodedTargetCheckBoardExtract ".*.JPG" input_data/IGNIndoor_Nbb14_Freq2_Hamm3_Run4_4_SpecEncoding_FullSpecif.xml StrV=J
 ```
 
 We can then make a 7-parameter rigid transformation on the GCPs from survey, to make `Init` poses:
@@ -128,7 +129,7 @@ This step creates the scans rasters, that can be found in `MMVII-PhgrProj/Static
 
 Then detect the targets on the scans:
 ```
-MMVII CodedTargetCheckBoardExtract "LE..-a.tsl.gif" IGNIndoor_Nbb14_Freq2_Hamm3_Run4_4_SpecEncoding_FullSpecif.xml StrV='J' ModeDist=PlaneEstim
+MMVII CodedTargetCheckBoardExtract "LE..-a.tsl.gif" input_data/IGNIndoor_Nbb14_Freq2_Hamm3_Run4_4_SpecEncoding_FullSpecif.xml StrV='J' ModeDist=PlaneEstim
 ```
 We refer to the scans with the regular expression `LE..-a.tsl.gif`. We give the coded targets encoding specification xml file.
 We ask for debugging images in `MMVII-PhgrProj/VISU/CodedTargetCheckBoardExtract/Glob-*.tsl.jpg` with `StrV='J'`.
