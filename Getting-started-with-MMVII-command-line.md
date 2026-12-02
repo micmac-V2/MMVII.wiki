@@ -44,7 +44,8 @@ To get the command help:
 ```
 MMVII TestProj
 ```
-<img src="https://github.com/user-attachments/assets/99916dea-51e7-436b-ad19-b5dbeeaa17ef" />
+<img src="https://github.com/user-attachments/assets/d924b434-4a41-45a2-8688-c3064395dae6" />
+
 
 We get a (very short) description of the command, as well as the list of its mandatory and optional arguments.
 
