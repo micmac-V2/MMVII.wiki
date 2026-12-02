@@ -1,4 +1,6 @@
-MicMac v2, (a.k.a **MMVII**, or **2007**), is a free open-source (Cecill-B licence) photogrammetric software for 3D reconstruction.
+## MicMac v2 (a.k.a **MMVII**, or **2007**)
+
+Free open-source (Cecill-B licence) photogrammetric software for 3D reconstruction.
 
 It is currently under heavy development.
 
@@ -6,16 +8,21 @@ Get the latest documentation and program in a compiled version: [https://github.
 
 -------------------------------------
 
-Tutorials:
+## Getting Started
 
  - [Windows users: get MMVII](https://github.com/micmac-V2/MMVII#installation-from-binary-windows-only)
  - [Getting started with MMVII command line](Getting-started-with-MMVII-command-line)
  - [Basic MMVII notions](Basic-MMVII-notions)
- - [Several datasets and tutorials](https://github.com/micmac-V2/MMVII-UseCaseDataSet#datasets)
 
 -------------------------------------
 
-Other documents:
+## Datasets and tutorials
+[https://github.com/micmac-V2/MMVII-UseCaseDataSet#datasets](https://github.com/micmac-V2/MMVII-UseCaseDataSet#datasets)
+
+-------------------------------------
+
+
+## Other Documents
 
  - [Some small datasets](small-datasets)
  - [MMVII programming session on March 2024: Satellite Bundle Adjustment](MMVII-prog-session-2024-03-Satellite-Bundle-Adjustment)
