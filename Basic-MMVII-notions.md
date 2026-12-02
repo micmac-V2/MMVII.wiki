@@ -11,6 +11,7 @@ Most of MMVII files are XML/json structured files, as well as CSV files for repo
 The main data manipulated with MMVII are:
 
  - images, such as JPG files
+ - image files list (.xml)
  - calibrations (.xml)
  - camera poses or orientations (.xml)
  - 2D measurements on images, such as GCPs (.xml)
@@ -66,7 +67,7 @@ For example, if we have images files `IM_001.JPG` to `IM_100.JPG` in our working
  - `'.*JPG'` will match all the files that finish with `JPG`, it may be sufficient
  - `'.*'` will match all the files in the directory, not only the image files, it will not work 
 
-## Examples
+## Example
 To create a ply file to show the cameras reparation in 3D, we can use `VisuPose3D`.
 It asks for a regex to select the images files and an orientation directory.
 For the images `'IM_.*\.JPG'` and the orientation `Adjusted`, the command line is:
@@ -74,3 +75,23 @@ For the images `'IM_.*\.JPG'` and the orientation `Adjusted`, the command line i
 ```
 MMVII VisuPose3D 'IM_.*\.JPG' Adjusted
 ```
+
+## Image set files
+The `EditSet` command is useful to create xml files with a list of images and give it to MMVII instead of complex regular expressions.
+
+For example, if we need to work on all images for 001-010, even images for 020-050 and every 5 images for 050-090 but not image 34, we can create a set:
+
+```
+MMVII EditSet Select.xml =  'IM_00.\.JPG'
+MMVII EditSet Select.xml += 'IM_010\.JPG'
+MMVII EditSet Select.xml += 'IM_0[2-4][024568]\.JPG'
+MMVII EditSet Select.xml += 'IM_0[5-8][05]\.JPG'
+MMVII EditSet Select.xml += 'IM_090\.JPG'
+MMVII EditSet Select.xml -= 'IM_034\.JPG'
+```
+
+This set can now be used in command lines, where regex are expected:
+```
+MMVII VisuPose3D Select.xml Adjusted
+```
+
