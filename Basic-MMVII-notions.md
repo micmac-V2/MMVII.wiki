@@ -3,3 +3,67 @@
 **MMVII** is usually used from command line, the current directory being where the image files are.
 
 The first MMVII command will create a subdirectory named `MMVII-PhgrProj`, where all the project data are stored.
+
+Most of MMVII files are XML/json structured files, as well as CSV files for reports or tie points.
+
+## Data types
+
+The main data manipulated with MMVII are:
+
+ - images, such as JPG files
+ - calibrations (.xml)
+ - camera poses or orientations (.xml)
+ - 2D measurements on images, such as GCPs (.xml)
+ - 3D coordinates of ground points, such as GCPs (xml)
+ - tie points and multi tie points (.csv)
+ - image metadata (.xml)
+ - coordinate system definitions (.xml)
+ - reports (.csv)
+ - visualizations (images or .ply)
+ - survey or 'topo' measurements (.obs)
+ - TLS rasters (.tif)
+ - instruments blocks (.xml)
+
+These files are recored in the MMVII-PhgrProj/ directory structure:
+```
+MMVII-PhgrProj/
+├── InitialOrientations
+├── InstrBlock
+├── MetaData
+├── MulTieP
+├── ObjCoordWorld
+├── ObjMesInstr
+├── Ori
+├── OriRel
+├── Reports
+├── SIMUL
+├── StaticLidarRasters
+├── SysCo
+├── TieP
+├── Topo
+└── VISU
+```
+
+For example we can have the initial set of camera poses `Init`, saved in `MMVII-PhgrProj/Ori/Init/Ori-*.xml`, along the corresponding calibration `MMVII-PhgrProj/Ori/Init/Calib-*.xml`.
+
+When an command asks for an input orientation, we can give `Init`. The command line completion suggests the names corresponding to the possible data in MMVII-PhgrProj.
+
+## Regular expressions
+
+Most MMVII commands work on a set of images.
+In this case the first command mandatory argument is a string corresponding to the regular expression to select the images files you want to work on. Use quotes `'...'` around your regular expressions on command lines.
+
+Check the basics of regular expressions here: [https://en.wikipedia.org/wiki/Regular_expression#Basic_concepts](https://en.wikipedia.org/wiki/Regular_expression#Basic_concepts)
+
+For example, if we have images files `IM_001.JPG` to `IM_100.JPG` in our working directory, we can use the following expressions to select the files we need:
+
+ - `'IM_.*\.JPG'` to match all the images
+ - `'IM_0.*\.JPG'` to match all the 99 first images
+ - `'IM_0.0\.JPG'` to match the images 010, 020 ... 090
+ - `'IM_00[1-5]\.JPG'` to match the images 001, 002 ... 005
+ - `'IM_0[147]2\.JPG'` to match the images 012, 042, 072
+ - `'IM_(095|100)\.JPG'` to match the images 095 and 100
+
+
+
+
