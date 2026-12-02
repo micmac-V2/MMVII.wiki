@@ -63,9 +63,9 @@ MMVII TestProj 'EPSG:4326' 'EPSG:2154'
 ```
 Here the command will display the libproj steps to convert from the input CRS to the output CRS.
 
-You can get the command help at anytime with the `-help` argument:
+You can get the command help at anytime with the `help` argument:
 ```
-MMVII TestProj 'EPSG:4326' 'EPSG:2154' -help
+MMVII TestProj 'EPSG:4326' 'EPSG:2154' help
 ```
 
 The command line completion helps to write commands. It can be used for command names and arguments.
