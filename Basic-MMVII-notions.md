@@ -75,6 +75,9 @@ For the images `'IM_.*\.JPG'` and the orientation `Adjusted`, the command line i
 ```
 MMVII VisuPose3D 'IM_.*\.JPG' Adjusted
 ```
+The output file will be `MMVII-PhgrProj/VISU/VisuPose3D/VisuPose3D_Adjusted.ply`.
+
+
 
 ## Image set files
 The `EditSet` command is useful to create xml files with a list of images and give it to MMVII instead of complex regular expressions.
