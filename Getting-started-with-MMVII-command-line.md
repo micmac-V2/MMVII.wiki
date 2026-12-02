@@ -38,7 +38,7 @@ As there is no command named `GCP`, MMVII will show you the commands correspondi
 
 The command syntax is: `MMVII Command Arguments...`
 
-We will illustrate it with the `TestProj` command, used to test the libproj installation and test points convertion between different projections.
+We will illustrate it with the `TestProj` command, used to test the libproj installation and test points convertion between different CRS (Coordinate Reference Systems).
 To get the command help:
 
 ```
@@ -48,8 +48,44 @@ MMVII TestProj
 
 We get a (very short) description of the command, as well as the list of its mandatory and optional arguments.
 
-The arguments are to be used this way: `MMVII Command MandatoryArgument1 MandatoryArgument2 ... OptionalArgumentName=Value  OptionalArgumentName=Value...`
+The arguments are to be used this way:
 
+`MMVII Command MandatoryArgument1 MandatoryArgument2 ... OptionalArgumentName=Value  OptionalArgumentName=Value...`
+
+The mandatory arguments values have to be given to the command, in the order of the command help.
+The optional arguments can be given if needed, in any order (after all the mandatory arguments), and with the syntax `name=value`.
+
+Lets test the conversion from WGS84 (EPSG:4326) to Lambert 93 (EPSG:2154).
+We will give  `'EPSG:4326'` for the value of the first mandatory argument `Input SysCo definition` and `'EPSG:2154'` for the value of the second mandatory argument `Output SysCo definition`:
+```
+MMVII TestProj 'EPSG:4326' 'EPSG:2154'
+```
+Here the command will display the libproj steps to convert from the input CRS to the output CRS.
+
+You can get the command help at anytime with the `-help` argument:
+```
+MMVII TestProj 'EPSG:4326' 'EPSG:2154' -help
+```
+
+The command line completion helps to write commands. It can be used for command names and arguments.
+To get completion, just use the `<tab>` key during command line writing. It may complete names or show documentation and possible values.
+
+Some examples:
+
+ * `MMV<tab>` => `MMVII`
+ * `MMVII <tab>` => shows all possible commands
+ * `MMVII Test<tab>` => hows all commands starting with `Test`
+ * `MMVII TestP<tab>` => `MMVII TestProj`, as there is only one command starting with `TestP`
+ * `MMVII TestProj <tab>` => shows the documentation for first mandatory argument: `>Expect <string>: Input SysCo definition`
+ * `MMVII TestProj 'EPSG:4326' <tab>` => shows the documentation for second mandatory argument: `>Expect <string>: Output SysCo definition`
+ * `MMVII TestProj 'EPSG:4326' 'EPSG:2154' <tab>` => shows all the possible optional arguments names
+ * `MMVII TestProj 'EPSG:4326' 'EPSG:2154' TestP<tab>` => fills the optional argument name `MMVII TestProj 'EPSG:4326' 'EPSG:2154' TestPoint=`
+
+We can then easily add optional arguments to our command. The only optional argument specific for this command is `TestPoint`, to give a 3D points coordinates to test the conversions between input and output CRS.
+
+```
+MMVII TestProj 'EPSG:4326' 'EPSG:2154' TestPoint=[2.424341,48.844670]
+```
 
 
 
