@@ -17,17 +17,15 @@ The geodetic survey and TLS scans can be found here:
 [doi.org/10.5281/zenodo.23017421](https://doi.org/10.5281/zenodo.23017421)
 
 We will use only the scans LE03 and LE04.
-The files to download are:
-
- * `20260703_dh.obs` (the geodetic survey file in Comp3D format)
- * `coord.cor` (the initial coordinates for survey points)
- * `IGNIndoor_Nbb14_Freq2_Hamm3_Run4_4_SpecEncoding_FullSpecif.xml` (the coded targets description)
- * `LE03.e57`, `LE04.e57` (the two scans used here)
+The files to download are `LE03.e57` and `LE04.e57`.
 
 We add some photogrammetric data, that can be downloaded in [MMVII-UseCaseDataSet/Staircase](https://github.com/micmac-V2/MMVII-UseCaseDataSet/tree/main/Staircase):
 
  * `TPv1/*` (tie points in MMVII format, created by MMv1)
  * `FG0A0405.JPG` - `FG0A0408.JPG` (4 fish-eye photos)
+ * `20260703_dh.obs` (the geodetic survey file in Comp3D format)
+ * `coord.cor` (the initial coordinates for survey points)
+ * `IGNIndoor_Nbb14_Freq2_Hamm3_Run4_4_SpecEncoding_FullSpecif.xml` (the coded targets description)
 
 
 All those files and directories have to be copied in our working directory.
