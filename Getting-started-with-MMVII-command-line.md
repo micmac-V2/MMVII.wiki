@@ -26,8 +26,29 @@ To see all the possible commands in MMVII, just call it without any argument:
 MMVII
 ```
 You will see all the possible commands, with a short description. With Bash you also have colors in the output!
-<img width="1049" height="239" alt="image" src="https://github.com/user-attachments/assets/88aa773f-a14f-426f-9f0b-2eb00c8ea882" />
+<img src="https://github.com/user-attachments/assets/88aa773f-a14f-426f-9f0b-2eb00c8ea882" />
 
+To search for all the commands corresponding to a keyword, just use: `MMVII keyword`. For example:
+
+```
+MMVII GCP
+```
+As there is no command named `GCP`, MMVII will show you the commands corresponding to this keyword:
+<img src="https://github.com/user-attachments/assets/a26eb969-0160-4b46-ad76-b561d1b03d25" />
+
+The command syntax is: `MMVII Command Arguments...`
+
+We will illustrate it with the `TestProj` command, used to test the libproj installation and test points convertion between different projections.
+To get the command help:
+
+```
+MMVII TestProj
+```
+<img src="https://github.com/user-attachments/assets/99916dea-51e7-436b-ad19-b5dbeeaa17ef" />
+
+We get a (very short) description of the command, as well as the list of its mandatory and optional arguments.
+
+The arguments are to be used this way: `MMVII Command MandatoryArgument1 MandatoryArgument2 ... OptionalArgumentName=Value  OptionalArgumentName=Value...`
 
 
 
